@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="fav.svg" />
+  <title>Video to Shorts + Speak Your Book | Mac Toolkit | Michael Brewer</title>
+  <meta name="description" content="Turn recordings into social clips and optionally develop a book with a Mac toolkit and AI guide. Compare the $1 shorts package and $3 complete package." />
+  <link rel="canonical" href="https://michael-brewer-ds.github.io/my-portfolio/video-to-shorts.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://michael-brewer-ds.github.io/my-portfolio/video-to-shorts.html" />
+  <meta property="og:title" content="Video to Shorts + Speak Your Book | Michael Brewer" />
+  <meta property="og:description" content="Turn recordings into social clips and optionally develop a book with a Mac toolkit and AI guide. Compare the $1 shorts package and $3 complete package." />
+  <meta property="og:image" content="https://michael-brewer-ds.github.io/my-portfolio/video-to-shorts-images/video-to-shorts-speak-your-book.png" />
+  <meta property="og:image:alt" content="Video to Shorts + Speak Your Book: a recording becomes social clips and a book manuscript." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Video to Shorts + Speak Your Book | Michael Brewer" />
+  <meta name="twitter:description" content="Turn recordings into social clips and optionally develop a book with a Mac toolkit and AI guide. Compare the $1 shorts package and $3 complete package." />
+  <meta name="twitter:image" content="https://michael-brewer-ds.github.io/my-portfolio/video-to-shorts-images/video-to-shorts-speak-your-book.png" />
+  <style>
+    html {
+      box-sizing: border-box;
+    }
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      padding-inline-start: max(6px, env(safe-area-inset-left));
+      padding-inline-end: max(6px, env(safe-area-inset-right));
+      line-height: 1.6;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      background-color: #0f172a;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.88)), url('background6.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+      body {
+        background-attachment: fixed;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body {
+        background-attachment: scroll;
+      }
+    }
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(31, 41, 55, 0.94);
+      color: #fff;
+      padding: 18px 0;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(16px);
+    }
+    .header-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(148, 163, 184, 0.35);
+      overflow: hidden;
+    }
+    .header-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8 0%, #2563eb 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      cursor: pointer;
+      font-size: 1.35rem;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+      margin-right: auto;
+    }
+    .back-link:hover {
+      color: #fff;
+    }
+    main {
+      flex: 1;
+      padding: 60px 0;
+    }
+    section {
+      padding: 60px 0;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .project-header {
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.25), transparent 22%),
+                  radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.18), transparent 18%),
+                  linear-gradient(180deg, #0f172a 0%, #111827 100%);
+      color: #fff;
+      padding: 80px 0;
+    }
+    .project-header h1 {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      color: #f8fafc;
+    }
+    .project-header p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      color: #dbeafe;
+      margin: 0;
+    }
+    .project-card {
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(12px);
+    }
+    .project-card h2 {
+      color: #f1f5f9;
+      font-size: 2rem;
+      margin-bottom: 24px;
+      margin-top: 0;
+    }
+    .project-card h3 {
+      color: #bfdbfe;
+      font-size: 1.25rem;
+      margin-top: 32px;
+    }
+    .project-card p,
+    .project-card li {
+      color: #f1f5f9;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .project-card ul {
+      margin: 0 0 16px;
+      padding-left: 24px;
+    }
+    .project-card li {
+      margin-bottom: 12px;
+    }
+    .github-button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: background 0.3s ease;
+    }
+    .github-button:hover {
+      background: #1d4ed8;
+    }
+    .bottom-cta {
+      text-align: center;
+      padding: 24px 0 60px;
+    }
+    .bottom-cta a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 220px;
+    }
+    .site-footer {
+      border-top: 1px solid #0b1733;
+      background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.88) 100%),
+                        url('background9.png');
+      background-color: #0f172a;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: 90px 0 108px;
+    }
+    .site-footer-inner {
+      text-align: center;
+    }
+    .site-footer-title {
+      margin: 0 0 10px;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .site-footer-title-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .site-footer-title-link:hover,
+    .site-footer-title-link:focus-visible {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .site-footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .site-footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.65);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+    .site-footer-social-link:hover {
+      transform: translateY(-1px);
+      background: rgba(37, 99, 235, 0.2);
+      border-color: rgba(147, 197, 253, 0.7);
+    }
+    .site-footer-social-link:focus-visible {
+      outline: 2px solid rgba(147, 197, 253, 0.85);
+      outline-offset: 2px;
+    }
+    .site-footer-icon {
+      display: block;
+      max-width: 36px;
+      max-height: 36px;
+      width: auto;
+      height: auto;
+    }
+    .site-footer-icon-github {
+      max-width: 40px;
+      max-height: 40px;
+      transform: translateY(1px);
+    }
+    .site-footer-icon-linkedin {
+      max-height: 29px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .site-footer a {
+      color: #bfdbfe;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .site-footer a:hover {
+      color: #ffffff;
+    }
+    .site-footer-contact {
+      margin: 0;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .site-footer-noscript {
+      margin: 10px 0 0;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 860px) {
+      body {
+        background-attachment: scroll;
+      }
+      .project-header h1 {
+        font-size: 2rem;
+      }
+      .project-card {
+        padding: 28px;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 0;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.35s ease;
+        background-color: rgba(15, 23, 42, 0.95);
+        border-radius: 0 0 18px 18px;
+        z-index: 1001;
+      }
+      nav.open {
+        max-height: 520px;
+        padding: 18px 0 22px;
+      }
+      nav a {
+        width: min(260px, 100%);
+        text-align: center;
+        padding: 10px 0;
+      }
+      .site-footer-contact {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .site-footer-social-link {
+        width: 54px;
+        height: 54px;
+      }
+    }
+  
+    a:focus-visible, button:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 5px; }
+    .skip-link { position: absolute; left: 16px; top: -100px; z-index: 1100; padding: 12px 20px; background: #0f172a; color: #fff; }
+    .skip-link:focus { top: 12px; }
+    .project-header h1 { margin-top: 8px; }
+    .project-header .eyebrow { color: #7dd3fc; font-size: 0.95rem; font-weight: 700; }
+    .project-header .tagline { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+    .project-header .intro { margin-top: 20px; font-size: 1.1rem; }
+    .requirements { border-left: 4px solid #7dd3fc; padding: 16px 20px; background: rgba(30, 41, 59, 0.8); border-radius: 0 12px 12px 0; margin: 28px 0 20px; max-width: 800px; }
+    .project-header .requirements p { font-size: 1.05rem; color: #f8fafc; }
+    .project-header .purchase-copy { font-size: 1rem; margin-top: 18px; color: #e2e8f0; }
+    .purchase-button { max-width: 100%; text-align: center; margin-top: 20px; }
+    .new-tab-note { display: block; font-size: 0.8rem; font-weight: 500; }
+    .product-visual { margin: 0 auto 48px; }
+    .product-visual img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .product-visual figcaption { margin-top: 12px; color: #cbd5e1; font-size: 0.9rem; }
+    .toolkit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .toolkit-component { min-width: 0; padding: 24px; border-radius: 12px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.25); }
+    .toolkit-component img { display: block; width: 112px; height: 112px; object-fit: contain; }
+    .toolkit-component .guide-label { display: flex; align-items: center; justify-content: center; width: 112px; height: 112px; border-radius: 24px; color: #bfdbfe; border: 1px solid #64748b; font-weight: 700; font-size: 1.2rem; }
+    .toolkit-component h3 { margin-top: 24px; }
+    .toolkit-component p:last-child { margin-bottom: 0; }
+    .project-card .section-note { color: #cbd5e1; }
+    .schedule-example { margin: 0; padding-left: 24px; border-left: 4px solid #38bdf8; }
+    .project-card .requirements { margin-bottom: 0; }
+    main { padding-bottom: 0; }
+    @media (max-width: 860px) {
+      .toolkit-grid { grid-template-columns: 1fr; }
+      .project-header { padding: 48px 0; }
+      .project-card h2 { font-size: 1.6rem; }
+    }
+
+    #packages { scroll-margin-top: 110px; }
+    .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .package-option { display: flex; flex-direction: column; min-width: 0; padding: 28px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(15, 23, 42, 0.65); }
+    .package-option h3 { margin: 0 0 16px; font-size: 1.4rem; line-height: 1.4; }
+    .package-option .package-price { font-size: 1.8rem; font-weight: 700; line-height: 1.4; margin: 0 0 16px; }
+    .package-price span { font-size: 1rem; font-weight: 500; }
+    .package-option .purchase-button { margin-top: auto; padding-inline: 20px; }
+    .package-option ul { margin-bottom: 24px; }
+    .package-expanded { border-color: #7dd3fc; background: linear-gradient(150deg, rgba(37, 99, 235, 0.16), rgba(15, 23, 42, 0.65)); }
+    .package-option .package-label { color: #7dd3fc; font-weight: 700; font-size: 0.95rem; margin: 0 0 16px; }
+    .requirements h3 { margin-top: 0; }
+    .requirements ul { margin-bottom: 0; }
+    @media (max-width: 860px) {
+      .package-grid { grid-template-columns: 1fr; }
+      .package-option { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header>
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative;">
+        <a href="index.html" class="back-link">← Back to Portfolio</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="page-nav">☰</button>
+        <nav id="page-nav" aria-label="Main navigation">
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#testimonials">Testimonials</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <div class="header-progress-track" aria-hidden="true">
+      <div class="header-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+
+  <main id="main-content" style="padding-top: 0;">
+    <section class="project-header" aria-labelledby="project-title">
+      <div class="container">
+        <p class="eyebrow">Featured software project · Mac toolkit</p>
+        <h1 id="project-title">One recording. More content. Your book.</h1>
+        <p class="tagline">Video to Shorts + Speak Your Book</p>
+        <p class="intro">Spend less time on repetitive edits. Turn recordings into social clips, then optionally develop a book from your ideas with an expanded AI guide.</p>
+        <a href="#packages" class="github-button">Compare the two packages →</a>
+        <p class="purchase-copy">Video to Shorts: $1 once · Complete package: $3 total, once. Choose one.</p>
+      </div>
+    </section>
+
+    <section aria-label="Toolkit overview">
+      <figure class="container product-visual">
+        <img src="video-to-shorts-images/video-to-shorts-speak-your-book.png" srcset="video-to-shorts-images/video-to-shorts-speak-your-book-768.png 768w, video-to-shorts-images/video-to-shorts-speak-your-book.png 1536w" sizes="(max-width: 1222px) 90vw, 1100px" width="1536" height="1024" alt="Video to Shorts + Speak Your Book product illustration: one recording branches into short social videos and an open book, with pause removal, clip exporting, and an AI guide. Complete package: $3 once for Mac." fetchpriority="high" />
+        <figcaption>One toolkit, two package options: the same Mac applications, with a choice of AI guide.</figcaption>
+      </figure>
+      <div class="container project-card">
+        <h2>AI-assisted development, applied to a real workflow</h2>
+        <p>I developed this toolkit with AI tools to reduce repetitive video editing and help turn spoken ideas into written content. This portfolio project demonstrates AI-assisted software development, workflow automation, and designing a guide that helps people use their own AI assistant.</p>
+        <p>The result is a downloadable Mac toolkit that visitors can purchase and use: two applications and a choice of guides connecting pause removal, content planning, and clip exporting, with optional book development.</p>
+      </div>
+      <div class="container project-card">
+        <h2>Less repetitive editing. More usable content.</h2>
+        <ul>
+          <li><strong>Remove pauses automatically.</strong> Skip the Silence trims pauses from your recording so you can review and finish your edit in Final Cut Pro.</li>
+          <li><strong>Find moments worth sharing.</strong> Use your AI assistant to identify compelling standalone moments and draft matching social captions.</li>
+          <li><strong>Export multiple clips in one workflow.</strong> Split to Shorts automatically exports your selected moments as separate video clips, saving you from exporting each one by hand.</li>
+          <li><strong>Get guidance at every step.</strong> The included AI guide walks you through the workflow one step at a time.</li>
+        </ul>
+      </div>
+      <div class="container project-card">
+        <h2>Speak Your Book: develop your ideas across recordings</h2>
+        <p>The expanded AI guide builds on the complete shorts workflow to help you develop a book from multiple recordings. Answer focused questions in future recordings, shape an outline, and work through chapter drafts with your AI assistant.</p>
+        <p>Downloadable manuscript and progress files help you resume in a fresh conversation. You review and approve manuscript text as it develops, keeping your meaning and voice central to the book.</p>
+        <p class="section-note">A manuscript draft still needs review, editing, and final preparation before publication. Optional guidance helps with manual editing and formatting when you are ready.</p>
+      </div>
+      <div class="container project-card">
+        <h2>Inside the toolkit</h2>
+        <p class="section-note">Both packages include the same two Mac applications. Choose the basic shorts guide or the expanded guide with book development. Actual application icons shown below.</p>
+        <div class="toolkit-grid">
+          <article class="toolkit-component">
+            <img src="video-to-shorts-images/skip-the-silence.png" width="256" height="256" alt="Skip the Silence application icon: teal waveforms and white scissors on a dark blue square." loading="lazy" />
+            <h3>Skip the Silence</h3>
+            <p>Automate pause removal, then review the cuts and finish editing in Final Cut Pro.</p>
+          </article>
+          <article class="toolkit-component">
+            <div class="guide-label" aria-hidden="true">AI guide</div>
+            <h3>Your choice of AI guide</h3>
+            <p>Both guides provide step-by-step help with clip selection and social captions. The expanded guide adds question-led book development and saved manuscript progress.</p>
+          </article>
+          <article class="toolkit-component">
+            <img src="video-to-shorts-images/split-to-shorts.png" width="256" height="256" alt="Split to Shorts application icon: video frames, a play button, and scissors on a blue square." loading="lazy" />
+            <h3>Split to Shorts</h3>
+            <p>Automatically export the moments you select from your finished recording as separate clips, ready for review and sharing.</p>
+          </article>
+        </div>
+      </div>
+      <div class="container project-card">
+        <h2>Make one recording go further</h2>
+        <blockquote class="schedule-example"><p>Nine clips shared once across three channels create 27 publishing slots. Rotate channels at one post per day for 27 days of content.</p></blockquote>
+        <p class="section-note">This is a publishing example. The number of worthwhile clips depends on your recording; audience response varies.</p>
+      </div>
+      <div class="container project-card" id="packages">
+        <h2>Choose your package</h2>
+        <p>Choose one package; you do not need to buy both. Both contain the same applications. The complete package adds a more extensive AI guide.</p>
+        <div class="package-grid">
+          <article class="package-option" aria-labelledby="basic-package">
+            <h3 id="basic-package">Video to Shorts</h3>
+            <p class="package-price">$1 once</p>
+            <p>For turning recordings into social clips.</p>
+            <ul>
+              <li>Skip the Silence.</li>
+              <li>Split to Shorts.</li>
+              <li>Video to Shorts Guide.</li>
+            </ul>
+            <a href="https://www.wordbrewer.com/store/p/video-to-shorts" target="_blank" rel="noopener noreferrer" class="github-button purchase-button">Get Video to Shorts — $1<span class="new-tab-note">Opens in a new tab</span></a>
+          </article>
+          <article class="package-option package-expanded" aria-labelledby="complete-package">
+            <p class="package-label">Add book development for $2 more</p>
+            <h3 id="complete-package">Video to Shorts + Speak Your Book</h3>
+            <p class="package-price">$3 once <span>— $3 total</span></p>
+            <ul>
+              <li>The same two applications: Skip the Silence and Split to Shorts.</li>
+              <li>Expanded guide covering the complete shorts workflow.</li>
+              <li>Question-led book development.</li>
+              <li>Outlining, chapter drafting, and saved manuscript progress.</li>
+              <li>Optional guidance for manual editing and formatting.</li>
+            </ul>
+            <a href="https://www.wordbrewer.com/store/p/video-to-shorts-speak-your-book" target="_blank" rel="noopener noreferrer" class="github-button purchase-button">Get the Complete Package — $3<span class="new-tab-note">Opens in a new tab</span></a>
+          </article>
+        </div>
+        <p class="section-note" style="margin-top: 24px;">The extra $2 is the price difference between packages, not a separate upgrade checkout. The complete package costs $3 total.</p>
+        <p>Pay once. Keep and use your downloaded copy for life. No recurring toolkit subscription. Purchase and download through the Word Brewer store.</p>
+        <aside class="requirements" aria-labelledby="requirements-title">
+          <h3 id="requirements-title">What you need</h3>
+          <ul>
+            <li>For Apple Mac computers running macOS.</li>
+            <li>Requires Final Cut Pro and a compatible AI assistant supporting transcript uploads and file generation.</li>
+            <li>A paid AI plan is strongly recommended, particularly for ongoing book development.</li>
+            <li>Final Cut Pro and AI subscriptions are separate and not included.</li>
+            <li>Scrivener and Adobe InDesign are optional, separate paid applications for manual editing and formatting. Neither is required for AI-guided book development.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <section class="bottom-cta" aria-label="Return to portfolio">
+      <div class="container"><a href="index.html#projects" class="github-button">← All Projects</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p class="site-footer-title"><a class="site-footer-title-link" href="contact.html">Connect With Michael Brewer</a></p>
+      <div class="site-footer-links" aria-label="Professional profiles">
+        <a class="site-footer-social-link" href="https://github.com/michael-brewer-ds" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <img class="site-footer-icon site-footer-icon-github" src="GitHub_Invertocat_White_Clearspace.png" alt="" aria-hidden="true" />
+          <span class="visually-hidden">GitHub</span>
+        </a>
+        <a class="site-footer-social-link" href="https://www.linkedin.com/in/databrewer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <img class="site-footer-icon site-footer-icon-linkedin" src="InBug-White.png" alt="" aria-hidden="true" />
+          <span class="visually-hidden">LinkedIn</span>
+        </a>
+      </div>
+      <p class="site-footer-contact">
+        <span>Email: <a id="footer-email" href="#">Loading...</a></span>
+        <span>Phone: <a id="footer-phone" href="#">Loading...</a></span>
+      </p>
+      <noscript>
+        <p class="site-footer-noscript">Email: contact [at] thedatabrewer [dot] com | Phone: (nine seven one) two six eight - eight four seven nine</p>
+      </noscript>
+    </div>
+  </footer>
+
+  <script>
+    const decodeFooterValue = value => {
+      try {
+        return atob(value);
+      } catch {
+        return '';
+      }
+    };
+
+    const emailValue = decodeFooterValue('Y29udGFjdEB0aGVkYXRhYnJld2VyLmNvbQ==');
+    const phoneValue = decodeFooterValue('KDk3MSkgMjY4LTg0Nzk=');
+    const mailtoPrefix = decodeFooterValue('bWFpbHRvOg==');
+    const telPrefix = decodeFooterValue('dGVsOg==');
+    const footerEmail = document.getElementById('footer-email');
+    const footerPhone = document.getElementById('footer-phone');
+    const scrollProgressBar = document.getElementById('scroll-progress-bar');
+
+    if (footerEmail && emailValue) {
+      footerEmail.textContent = emailValue;
+      footerEmail.href = `${mailtoPrefix}${emailValue}`;
+    }
+    if (footerPhone && phoneValue) {
+      footerPhone.textContent = phoneValue;
+      footerPhone.href = `${telPrefix}${phoneValue.replace(/[^\d+]/g, '')}`;
+    }
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const pageNav = document.querySelector('nav');
+    menuToggle?.addEventListener('click', () => {
+      const isOpen = pageNav?.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+    });
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        pageNav?.classList.remove('open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    let isProgressTicking = false;
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY || window.pageYOffset;
+      const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollRange > 0 ? Math.min(Math.max(scrollTop / scrollRange, 0), 1) : 0;
+      if (scrollProgressBar) {
+        scrollProgressBar.style.transform = `scaleX(${progress})`;
+      }
+      isProgressTicking = false;
+    };
+
+    const requestProgressUpdate = () => {
+      if (!isProgressTicking) {
+        isProgressTicking = true;
+        window.requestAnimationFrame(updateScrollProgress);
+      }
+    };
+
+    window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+    window.addEventListener('resize', requestProgressUpdate);
+    requestProgressUpdate();
+  </script>
+</body>
+</html>
