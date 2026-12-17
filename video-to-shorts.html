@@ -17,6 +17,8 @@
   <meta name="twitter:title" content="Video to Shorts + Speak Your Book | Michael Brewer" />
   <meta name="twitter:description" content="Turn recordings into social clips and optionally develop a book with a Mac toolkit and AI guide. Compare the $1 shorts package and $3 complete package." />
   <meta name="twitter:image" content="https://michael-brewer-ds.github.io/my-portfolio/video-to-shorts-images/video-to-shorts-speak-your-book.png" />
+  <script src="site-theme.js"></script>
+  <script src="project-navigation.js" defer></script>
   <style>
     html {
       box-sizing: border-box;
@@ -35,23 +37,8 @@
       display: flex;
       flex-direction: column;
       background-color: #0f172a;
-      background-image: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.88)), url('background6.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: scroll;
       min-height: 100vh;
       overflow-x: hidden;
-    }
-    @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-      body {
-        background-attachment: fixed;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      body {
-        background-attachment: scroll;
-      }
     }
     header {
       position: sticky;
@@ -137,9 +124,7 @@
       background-position: center;
     }
     .project-header {
-      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.25), transparent 22%),
-                  radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.18), transparent 18%),
-                  linear-gradient(180deg, #0f172a 0%, #111827 100%);
+      background: #0f172a;
       color: #fff;
       padding: 80px 0;
     }
@@ -202,24 +187,9 @@
     .github-button:hover {
       background: #1d4ed8;
     }
-    .bottom-cta {
-      text-align: center;
-      padding: 24px 0 60px;
-    }
-    .bottom-cta a {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      min-width: 220px;
-    }
     .site-footer {
       border-top: 1px solid #0b1733;
-      background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.88) 100%),
-                        url('background9.png');
       background-color: #0f172a;
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
       padding: 90px 0 108px;
     }
     .site-footer-inner {
@@ -316,9 +286,6 @@
       font-size: 0.9rem;
     }
     @media (max-width: 860px) {
-      body {
-        background-attachment: scroll;
-      }
       .project-header h1 {
         font-size: 2rem;
       }
@@ -411,6 +378,7 @@
       .package-option { padding: 22px; }
     }
   </style>
+  <link rel="stylesheet" href="site-theme.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -540,10 +508,9 @@
         </aside>
       </div>
     </section>
-    <section class="bottom-cta" aria-label="Return to portfolio">
-      <div class="container"><a href="index.html#projects" class="github-button">← All Projects</a></div>
-    </section>
   </main>
+
+  <div class="floating-project-nav project-navigation" role="navigation" aria-label="Project navigation"></div>
 
   <footer class="site-footer">
     <div class="container site-footer-inner">

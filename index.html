@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="fav.svg" />
+  <meta name="theme-color" content="#08172d" />
   <meta property="og:image" content="index_social.png" />
   <meta name="twitter:image" content="index_social.png" />
   <title>Michael Brewer | Data Analyst | AI &amp; Machine Learning</title>
   <meta name="description" content="Michael Brewer combines data analysis, AI and machine learning coursework, and operations experience to support reliable data and informed decisions in business and public service." />
+  <script src="site-theme.js"></script>
   <style>
     html {
       box-sizing: border-box;
@@ -138,23 +140,13 @@
       text-underline-offset: 0.18em;
     }
     .hero {
-      --hero-bg-image: url('background8_smaller.png');
       position: relative;
-      background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.1) 0%, rgba(17, 24, 39, 0.1) 52%, rgba(30, 41, 59, 0.1) 100%),
-                        radial-gradient(circle at top left, rgba(96, 165, 250, 0.1), transparent 28%),
-                        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.1), transparent 24%),
-                        var(--hero-bg-image);
-      background-color: #0f172a;
-      background-position: center, top left, bottom right, center;
-      background-repeat: no-repeat;
-      background-size: cover, auto, auto, cover;
+      background: radial-gradient(ellipse at 50% 20%, #182f4e 0%, #08172d 72%);
       color: #fff;
-      padding: 100px 0 80px;
+      padding: 80px 0 76px;
       overflow: hidden;
       border-top: 4px solid rgb(226, 232, 240);
       border-bottom: 4px solid rgb(226, 232, 240);
-      box-shadow: inset 0 90px 120px rgba(15, 23, 42, 0.2),
-                  inset 0 -90px 120px rgba(15, 23, 42, 0.42);
     }
     .hero::before,
     .hero::after {
@@ -296,9 +288,6 @@
     section {
       padding: 60px 0;
       position: relative;
-      background-size: cover;
-      background-position: center;
-      background-attachment: scroll;
     }
     #about,
     #skills,
@@ -309,82 +298,15 @@
     #word-brewer {
       scroll-margin-top: 108px;
     }
-    @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
-      .hero {
-        padding: 150px 0 120px;
-        background-attachment: scroll, scroll, scroll, fixed;
-      }
-      #projects {
-        background-attachment: scroll, scroll, scroll, fixed;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero,
-      #projects {
-        background-attachment: scroll;
-      }
-    }
-    section::before,
-    section::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      pointer-events: none;
-    }
-    section::before {
-      top: 0;
-      height: 260px;
-      background: linear-gradient(to bottom, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.88) 35%, rgba(15, 23, 42, 0.68) 65%, rgba(15, 23, 42, 0) 100%);
-    }
-    section::after {
-      bottom: 0;
-      height: 260px;
-      background: linear-gradient(to top, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.88) 35%, rgba(15, 23, 42, 0.68) 65%, rgba(15, 23, 42, 0) 100%);
-    }
-    #about::before,
-    #about::after {
-      background: linear-gradient(to bottom, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
-    #about::after {
-      background: linear-gradient(to top, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
-    #skills::before,
-    #skills::after {
-      background: linear-gradient(to bottom, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
-    #skills::after {
-      background: linear-gradient(to top, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
-    #experience::before,
-    #experience::after {
-      background: linear-gradient(to bottom, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
-    #experience::after {
-      background: linear-gradient(to top, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
-    #education::before,
-    #education::after {
-      background: linear-gradient(to bottom, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
-    #education::after {
-      background: linear-gradient(to top, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0) 100%);
-    }
     #about {
-      background-image: 
-        linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.88) 100%),
-        url('background5.png');
-      background-color: #1e293b;
+      background-color: var(--section-a);
     }
     #about h2,
     #about p {
       color: #f1f5f9;
     }
     #skills {
-      background-image: 
-        linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%),
-        url('background2.png');
-      background-color: #1e293b;
+      background-color: var(--section-b);
     }
     #skills h2,
     #skills h3,
@@ -397,10 +319,7 @@
       color: #e2e8f0;
     }
     #experience {
-      background-image: 
-        linear-gradient(135deg, rgba(15, 23, 42, 0.87) 0%, rgba(30, 41, 59, 0.87) 100%),
-        url('background3.png');
-      background-color: #1e293b;
+      background-color: var(--section-a);
     }
     #experience h2,
     #experience h4,
@@ -412,10 +331,7 @@
       color: #cbd5e1;
     }
     #education {
-      background-image: 
-        linear-gradient(135deg, rgba(30, 41, 59, 0.89) 0%, rgba(15, 23, 42, 0.89) 100%),
-        url('background4.png');
-      background-color: #1e293b;
+      background-color: var(--section-b);
     }
     #education h2,
     #education h4,
@@ -426,42 +342,25 @@
       color: #cbd5e1;
     }
     #testimonials {
-      background-image:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.86) 100%),
-        url('background7.png');
-      background-color: #111827;
+      background-color: var(--section-a);
     }
     #testimonials h2,
     #testimonials p {
       color: #f8fafc;
     }
     #projects {
-      background-image:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.1) 0%, rgba(17, 24, 39, 0.1) 52%, rgba(30, 41, 59, 0.1) 100%),
-        radial-gradient(circle at top left, rgba(96, 165, 250, 0.1), transparent 28%),
-        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.1), transparent 24%),
-        url('background6.png');
-      background-color: #1e293b;
-      background-position: center, top left, bottom right, center;
-      background-repeat: no-repeat;
-      background-size: cover, auto, auto, cover;
-      padding-bottom: 300px;
+      background-color: var(--section-b);
     }
     #projects .resume-card {
-      background: linear-gradient(100deg, rgba(2, 6, 23, 0.74) 0%, rgba(15, 23, 42, 0.66) 58%, rgba(15, 23, 42, 0.5) 100%);
+      background: var(--surface);
       border: 1px solid rgba(226, 232, 240, 0.4);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
     #projects h2,
     #projects p {
       color: #f1f5f9;
     }
     #word-brewer {
-      background-image:
-        linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.88) 100%),
-        url('background5.png');
-      background-color: #1e293b;
+      background-color: var(--section-a);
     }
     #word-brewer h2,
     #word-brewer h4,
@@ -683,12 +582,7 @@
     }
     .site-footer {
       border-top: 1px solid #0b1733;
-      background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.88) 100%),
-                        url('background9.png');
-      background-color: #0f172a;
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
+      background-color: var(--section-b);
       padding: 90px 0 108px;
     }
     .site-footer-inner {
@@ -801,10 +695,6 @@
       .hero {
         padding-top: 70px;
       }
-      .hero,
-      #projects {
-        background-attachment: scroll;
-      }
       .hero h2 {
         text-align: center;
       }
@@ -872,9 +762,438 @@
         height: 54px;
       }
     }
+    :root {
+      color-scheme: dark;
+      --page: #0b192d;
+      --ink: #e6eef9;
+      --muted: #b6c7da;
+      --line: #354c67;
+      --header-bg: #08172d;
+      --header-ink: #e6eef9;
+      --accent: #b0d7fe;
+      --link: #a9d8ff;
+      --surface: #13243b;
+      --surface-raised: #172f4c;
+      --surface-hover: #1c3654;
+      --button-bg: #a2d0fb;
+      --button-ink: #102a46;
+      --button-hover: #c2e2ff;
+      --section-a: #0b192d;
+      --section-b: #10203a;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #f5f8fc;
+      --ink: #142a46;
+      --muted: #4c607b;
+      --line: #d6e0ed;
+      --header-bg: #f5f8fc;
+      --header-ink: #142a46;
+      --accent: #235b99;
+      --link: #245789;
+      --surface: #fff;
+      --surface-raised: #e0edfc;
+      --surface-hover: #e9f3ff;
+      --button-bg: #235b99;
+      --button-ink: #fff;
+      --button-hover: #164577;
+      --section-a: #f5f8fc;
+      --section-b: #edf4fc;
+    }
+    body {
+      color: var(--ink);
+      background-color: var(--page);
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+    header {
+      background: var(--header-bg);
+      color: var(--header-ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-role {
+      color: var(--accent);
+    }
+    .header-skills {
+      color: var(--muted);
+    }
+    nav a {
+      color: var(--header-ink);
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--header-ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible {
+      background: var(--surface-hover);
+    }
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .theme-toggle-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .menu-toggle {
+      border-color: var(--line);
+      color: var(--header-ink);
+    }
+    .menu-toggle:hover {
+      background: var(--surface-hover);
+    }
+    .header-progress-track {
+      background: var(--line);
+    }
+    .header-progress-bar {
+      background: linear-gradient(90deg, #a9d8ff 0%, #235b99 100%);
+    }
+    header > .container {
+      width: min(1360px, 96%);
+    }
+    .header-layout {
+      gap: 16px;
+    }
+    nav {
+      gap: 16px;
+    }
+    .hero {
+      background-image: radial-gradient(ellipse at 50% 20%, #182f4e 0%, #08172d 72%);
+      background-color: #08172d;
+      border-color: #31435d;
+    }
+    .hero-grid {
+      background: var(--surface);
+      border-color: rgba(169, 216, 255, 0.3);
+    }
+    .hero-action-primary {
+      background: var(--button-bg);
+      color: var(--button-ink);
+      box-shadow: 0 16px 30px rgba(2, 12, 25, 0.28);
+    }
+    .hero-action-primary:hover,
+    .hero-action-primary:focus-visible {
+      background: var(--button-hover);
+      box-shadow: 0 18px 34px rgba(2, 12, 25, 0.34);
+    }
+    .hero-action-secondary {
+      border-color: rgba(169, 216, 255, 0.45);
+      color: #d8e7fa;
+    }
+    .hero-action-secondary:hover,
+    .hero-action-secondary:focus-visible {
+      background: rgba(28, 54, 84, 0.84);
+      border-color: var(--accent);
+    }
+    .hero-visual-note {
+      color: var(--accent);
+    }
+    main > section:not(#hero) {
+      background-image: none;
+    }
+    .resume-card,
+    #projects .resume-card {
+      background: var(--surface);
+      border-color: rgba(169, 216, 255, 0.2);
+      box-shadow: 0 12px 40px rgba(2, 12, 25, 0.2);
+    }
+    .inline-list li {
+      background: var(--surface-raised);
+      color: var(--ink);
+    }
+    #skills .inline-list li {
+      background: rgba(169, 216, 255, 0.12);
+      border-color: rgba(169, 216, 255, 0.25);
+      color: var(--ink);
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border-color: rgba(169, 216, 255, 0.2);
+    }
+    .testimonial-nav {
+      border-color: rgba(169, 216, 255, 0.4);
+      background: rgba(8, 23, 45, 0.8);
+      color: var(--ink);
+    }
+    .testimonial-nav:hover,
+    .testimonial-nav:focus-visible {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .testimonial-dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(169, 216, 255, 0.2);
+    }
+    #projects .projects-grid > * {
+      background: var(--surface) !important;
+      border-color: var(--line) !important;
+    }
+    #projects .projects-grid h3 {
+      color: #c4e3ff !important;
+    }
+    #projects .projects-grid p {
+      color: #d5e1ef !important;
+    }
+    #projects .projects-grid p[style*="color: #94a3b8"] {
+      color: var(--muted) !important;
+    }
+    #projects .projects-grid a[style*="background: #2563eb"] {
+      background: var(--button-bg) !important;
+      color: var(--button-ink) !important;
+    }
+    .site-footer {
+      border-color: var(--line);
+      background-image: none;
+      background-color: var(--section-b);
+    }
+    .site-footer-social-link {
+      border-color: var(--line);
+      background: rgba(19, 36, 59, 0.9);
+    }
+    .site-footer-social-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .site-footer-social-link:focus-visible {
+      outline-color: var(--accent);
+    }
+    .site-footer a {
+      color: var(--link);
+    }
+    .site-footer-contact {
+      color: var(--muted);
+    }
+    :root[data-theme="light"] body {
+      color: var(--ink);
+    }
+    :root[data-theme="light"] header {
+      box-shadow: 0 6px 24px rgba(20, 42, 70, 0.08);
+    }
+    :root[data-theme="light"] .menu-toggle {
+      background: rgba(255, 255, 255, 0.72);
+    }
+    :root[data-theme="light"] .hero {
+      background-image: radial-gradient(ellipse at 50% 20%, #dcecff 0%, #f5f8fc 72%) !important;
+      background-color: #f5f8fc;
+      color: var(--ink);
+      border-color: #d6e0ed;
+      box-shadow: none;
+    }
+    :root[data-theme="light"] .hero::before,
+    :root[data-theme="light"] .hero::after {
+      background: rgba(169, 216, 255, 0.22);
+    }
+    :root[data-theme="light"] .hero-grid {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(35, 91, 153, 0.18);
+      box-shadow: 0 20px 48px rgba(20, 42, 70, 0.1);
+    }
+    :root[data-theme="light"] .hero h2 {
+      color: var(--ink);
+      text-shadow: none;
+    }
+    :root[data-theme="light"] .hero p {
+      color: var(--muted);
+      text-shadow: none;
+    }
+    :root[data-theme="light"] .hero-visual-note {
+      color: var(--link);
+    }
+    :root[data-theme="light"] .hero-action-secondary {
+      background: #fff;
+      border-color: #cdddeb;
+      color: var(--link);
+    }
+    :root[data-theme="light"] .hero-action-secondary:hover,
+    :root[data-theme="light"] .hero-action-secondary:focus-visible {
+      background: var(--surface-hover);
+      border-color: #9db8d7;
+    }
+    :root[data-theme="light"] main > section:not(#hero) {
+      background-image: none !important;
+      background-color: var(--section-a);
+    }
+    :root[data-theme="light"] #skills,
+    :root[data-theme="light"] #testimonials,
+    :root[data-theme="light"] #projects {
+      background-color: var(--section-b);
+    }
+    :root[data-theme="light"] main section h2,
+    :root[data-theme="light"] main section h3,
+    :root[data-theme="light"] main section h4,
+    :root[data-theme="light"] main section p,
+    :root[data-theme="light"] main section li {
+      color: var(--ink) !important;
+    }
+    :root[data-theme="light"] main section .experience-meta,
+    :root[data-theme="light"] main section .education-meta,
+    :root[data-theme="light"] main section .testimonials-intro {
+      color: var(--muted) !important;
+    }
+    :root[data-theme="light"] main section .resume-card {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: var(--line) !important;
+      box-shadow: 0 12px 36px rgba(20, 42, 70, 0.08);
+    }
+    :root[data-theme="light"] #skills .inline-list li {
+      background: #e0edfc !important;
+      border-color: #cdddeb !important;
+    }
+    :root[data-theme="light"] .testimonial-card {
+      background: #fff;
+      border-color: var(--line);
+      box-shadow: 0 12px 30px rgba(20, 42, 70, 0.08);
+    }
+    :root[data-theme="light"] .testimonial-nav {
+      background: #fff;
+      border-color: #b7cbe1;
+      color: var(--link);
+    }
+    :root[data-theme="light"] .testimonial-nav:hover,
+    :root[data-theme="light"] .testimonial-nav:focus-visible {
+      background: #e9f3ff;
+    }
+    :root[data-theme="light"] .testimonial-dot {
+      background: #b7cbe1;
+    }
+    :root[data-theme="light"] .testimonial-dot.active {
+      background: #235b99;
+      box-shadow: 0 0 0 3px rgba(35, 91, 153, 0.18);
+    }
+    :root[data-theme="light"] #projects .projects-grid > * {
+      background: #fff !important;
+      border-color: var(--line) !important;
+      box-shadow: 0 12px 30px rgba(20, 42, 70, 0.08);
+    }
+    :root[data-theme="light"] #projects .projects-grid h3 {
+      color: var(--ink) !important;
+    }
+    :root[data-theme="light"] #projects .projects-grid p {
+      color: var(--muted) !important;
+    }
+    :root[data-theme="light"] #projects .projects-grid p[style*="color: #94a3b8"] {
+      color: var(--muted) !important;
+    }
+    :root[data-theme="light"] #projects .projects-grid a[style*="background: #2563eb"] {
+      background: var(--button-bg) !important;
+      color: var(--button-ink) !important;
+    }
+    :root[data-theme="light"] #word-brewer a,
+    :root[data-theme="light"] main section a:not(.hero-action) {
+      color: var(--link);
+    }
+    :root[data-theme="light"] .site-footer {
+      border-color: var(--line);
+      background-image: none;
+      background-color: var(--section-b);
+    }
+    :root[data-theme="light"] .site-footer-title {
+      color: var(--ink);
+    }
+    :root[data-theme="light"] .site-footer-title-link:hover,
+    :root[data-theme="light"] .site-footer-title-link:focus-visible,
+    :root[data-theme="light"] .site-footer a:hover {
+      color: var(--link);
+    }
+    :root[data-theme="light"] .site-footer-contact,
+    :root[data-theme="light"] .site-footer-noscript {
+      color: var(--muted);
+    }
+    :root[data-theme="light"] .site-footer-social-link {
+      background: #08172d;
+      border-color: #31435d;
+    }
+    :root[data-theme="light"] .site-footer-social-link:hover {
+      background: #153459;
+      border-color: #679ace;
+    }
+    @media (max-width: 860px) {
+      nav {
+        background: var(--header-bg);
+      }
+    }
+    @media (max-width: 680px) {
+      .site-title {
+        font-size: 1.5rem;
+      }
+      .header-skills {
+        gap: 2px 8px;
+        font-size: 0.72rem;
+      }
+      .theme-toggle {
+        width: 44px;
+        padding: 9px;
+      }
+      .theme-toggle-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    }
+    @media (max-width: 380px) {
+      .header-layout {
+        gap: 8px;
+      }
+      .header-controls {
+        gap: 6px;
+      }
+      .header-brand .site-title {
+        font-size: 1.3rem;
+      }
+      .header-skills {
+        display: none;
+      }
+    }
+    @media (min-width: 861px) and (max-width: 1180px) {
+      .theme-toggle {
+        width: 44px;
+        padding: 9px;
+      }
+      .theme-toggle-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      nav {
+        gap: 12px;
+      }
+    }
   </style>
+  <link rel="stylesheet" href="site-theme.css" />
 </head>
-<body class="parallax-enabled">
+<body class="parallax-enabled portfolio-home">
   <header>
     <div class="container">
       <div class="header-layout">
@@ -887,7 +1206,13 @@
             <li>SQL</li>
           </ul>
         </div>
-        <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="header-controls">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+            <span class="theme-toggle-label">Light mode</span>
+          </button>
+          <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+        </div>
         <nav>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
@@ -1145,7 +1470,7 @@
           <ul>
             <li>Coach people in mindfulness through intellectual yoga, breathwork, mindful dialogue, and reflective inquiry.</li>
             <li>Wrote <em>Mind Over Chatter</em>, available as an ebook, audiobook, and paperback, to share practical tools for working with the mind.</li>
-            <li>Created the <a href="https://breathe.wordbrewer.com/" target="_blank" rel="noopener noreferrer">Breathing Treadmill</a>, a mobile-friendly mindfulness app with customizable guided breathing, box breathing, 4-7-8 sleep breathing, and an optional Digital Discipline feature.</li>
+            <li>Created the <a href="https://breathe.wordbrewer.com/" target="_blank" rel="noopener noreferrer">Word Brewer app</a>, a mobile-friendly mindfulness app with customizable guided breathing, box breathing, 4-7-8 sleep breathing, and an optional Digital Discipline feature.</li>
             <li>Combine mindfulness-coaching experience and technical expertise to create accessible digital tools and resources.</li>
           </ul>
         </div>
@@ -1191,7 +1516,6 @@
     const telPrefix = decodeFooterValue('dGVsOg==');
     const footerEmail = document.getElementById('footer-email');
     const footerPhone = document.getElementById('footer-phone');
-    const heroSection = document.querySelector('.hero');
     const scrollProgressBar = document.getElementById('scroll-progress-bar');
 
     if (footerEmail && emailValue) {
@@ -1201,33 +1525,6 @@
     if (footerPhone && phoneValue) {
       footerPhone.textContent = phoneValue;
       footerPhone.href = `${telPrefix}${phoneValue.replace(/[^\d+]/g, '')}`;
-    }
-
-    // Default to smallest hero image and upgrade by connection/device capability.
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const prefersDataSaver = connection?.saveData === true;
-    const connectionType = (connection?.effectiveType || '').toLowerCase();
-    const isSlowConnection = connectionType.includes('2g') || connectionType === 'slow-2g';
-    const isModerateConnection = connectionType === '3g';
-    const hasLowDeviceMemory = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
-    const hasMediumDeviceMemory = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
-
-    let heroUpgradeTarget = '';
-    if (!prefersDataSaver && !isSlowConnection && !hasLowDeviceMemory) {
-      if (isModerateConnection || hasMediumDeviceMemory) {
-        heroUpgradeTarget = 'background8_small.png';
-      } else {
-        heroUpgradeTarget = 'background8.png';
-      }
-    }
-
-    if (heroSection && heroUpgradeTarget) {
-      const heroImage = new Image();
-      heroImage.decoding = 'async';
-      heroImage.onload = () => {
-        heroSection.style.setProperty('--hero-bg-image', `url('${heroUpgradeTarget}')`);
-      };
-      heroImage.src = heroUpgradeTarget;
     }
 
     const menuToggle = document.querySelector('.menu-toggle');
